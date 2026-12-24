@@ -416,7 +416,7 @@ function deviceInfo(){
   ["اندازه صفحه",screen.width+" × "+screen.height],
   ["اندازه پنجره",innerWidth+" × "+innerHeight],
   ["وضعیت اینترنت",nav.onLine?"متصل":"قطع"],
-  ["نوع اتصال",conn?.effectiveType||"نامشخص"],
+  ["نوع اتصال",conn?.effectiveType==="5g"?"5G":conn?.effectiveType==="4g"?"4G":conn?.effectiveType==="3g"?"3G":conn?.effectiveType==="2g"?"2G":conn?.effectiveType==="slow-2g"?"2G ضعیف":conn?.type==="cellular"?"شبکه موبایل (نسل نامشخص)":conn?.type||"نامشخص"],
   ["سرعت تخمینی",conn?.downlink?conn.downlink+" Mbps":"نامشخص"]
  ];
  $("deviceInfo").innerHTML=rows.map(r=>
