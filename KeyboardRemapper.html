@@ -1,12 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>KeyboardRemapper | Velora Studio</title>
-<link rel="icon" href="logo%20app.png">
+
+<meta name="theme-color" content="#080e20">
+<meta name="description" content="KeyboardRemapper - ابزار تغییر عملکرد کلیدهای کیبورد از Velora Studio">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./logo%20app.png">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
     font-family:Tahoma,Arial,sans-serif;
     color:#eef3ff;
@@ -17,6 +26,7 @@ body{
     min-height:100vh;
     overflow-x:hidden;
 }
+
 body:before{
     content:"";
     position:fixed;
@@ -31,7 +41,11 @@ body:before{
     background-size:190px 190px;
     animation:stars 18s linear infinite;
 }
-@keyframes stars{to{background-position:190px 190px}}
+
+@keyframes stars{
+    to{background-position:190px 190px}
+}
+
 header{
     position:sticky;
     top:0;
@@ -41,21 +55,58 @@ header{
     border-bottom:1px solid #263b69;
     backdrop-filter:blur(14px);
 }
-.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:bold}
-.brand img{width:42px;height:42px;object-fit:contain;border-radius:12px}
-main{width:min(900px,92%);margin:55px auto;position:relative}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.brand img{
+    width:42px;
+    height:42px;
+    object-fit:contain;
+    border-radius:12px;
+}
+
+main{
+    width:min(900px,92%);
+    margin:55px auto;
+    position:relative;
+}
+
 .card{
-    background:linear-gradient(145deg,#111c35eF,#101329ed);
+    background:linear-gradient(145deg,#111c35ef,#101329ed);
     border:1px solid #293d68;
     border-radius:22px;
     padding:27px;
     box-shadow:0 15px 55px #0006,0 0 25px #2455a51a;
     margin-bottom:22px;
 }
-h1{font-size:clamp(25px,5vw,38px);margin-bottom:12px}
-h2{font-size:21px;margin-bottom:16px}
-p{color:#c2cde5;line-height:2}
-.os-list{display:flex;gap:12px;flex-wrap:wrap}
+
+h1{
+    font-size:clamp(25px,5vw,38px);
+    margin-bottom:12px;
+}
+
+h2{
+    font-size:21px;
+    margin-bottom:16px;
+}
+
+p{
+    color:#c2cde5;
+    line-height:2;
+}
+
+.os-list{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
 .os{
     background:#172746;
     border:1px solid #38558b;
@@ -63,12 +114,14 @@ p{color:#c2cde5;line-height:2}
     border-radius:12px;
     color:#e5edff;
 }
+
 .tabs{
     display:flex;
     gap:9px;
     flex-wrap:wrap;
     margin:24px 0 18px;
 }
+
 .tab{
     border:1px solid #344a77;
     background:#111c34;
@@ -80,21 +133,38 @@ p{color:#c2cde5;line-height:2}
     font-size:14px;
     transition:.2s;
 }
+
 .tab:hover,.tab.active{
     color:white;
     border-color:#648cff;
     background:linear-gradient(120deg,#2453a3,#593a9b);
     box-shadow:0 0 18px #426eea44;
 }
+
 .contentPanel{
     display:none;
     min-height:220px;
     animation:appear .25s ease;
 }
-.contentPanel.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.download-area{text-align:center;padding:30px 10px}
-.download-area p{margin-bottom:24px}
+
+.contentPanel.active{
+    display:block;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.download-area{
+    text-align:center;
+    padding:30px 10px;
+}
+
+.download-area p{
+    margin-bottom:24px;
+}
+
 .download-btn,.inline-btn{
     display:inline-block;
     border:0;
@@ -108,8 +178,16 @@ p{color:#c2cde5;line-height:2}
     cursor:pointer;
     box-shadow:0 7px 24px #315fc744;
 }
-.download-btn:hover,.inline-btn:hover{filter:brightness(1.15)}
-.steps{list-style:none;counter-reset:step}
+
+.download-btn:hover,.inline-btn:hover{
+    filter:brightness(1.15);
+}
+
+.steps{
+    list-style:none;
+    counter-reset:step;
+}
+
 .steps li{
     counter-increment:step;
     position:relative;
@@ -121,19 +199,28 @@ p{color:#c2cde5;line-height:2}
     color:#d9e3f8;
     line-height:2;
 }
+
 .steps li:before{
     content:counter(step);
     position:absolute;
     right:13px;
     top:17px;
-    width:25px;height:25px;
-    display:grid;place-items:center;
+    width:25px;
+    height:25px;
+    display:grid;
+    place-items:center;
     border-radius:8px;
     background:#315ca6;
     color:white;
     font-size:13px;
 }
-.inline-btn{padding:7px 13px;font-size:13px;margin:0 5px}
+
+.inline-btn{
+    padding:7px 13px;
+    font-size:13px;
+    margin:0 5px;
+}
+
 .info-box{
     border:1px solid #2b416d;
     background:#101b32;
@@ -143,8 +230,19 @@ p{color:#c2cde5;line-height:2}
     line-height:2.1;
     color:#d5e0f8;
 }
-.contact{color:#9dbbff;font-weight:bold}
-footer{text-align:center;color:#7182a5;font-size:12px;padding:20px}
+
+.contact{
+    color:#9dbbff;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    color:#7182a5;
+    font-size:12px;
+    padding:20px;
+}
+
 @media(max-width:600px){
     main{margin:28px auto}
     .card{padding:20px}
@@ -153,13 +251,15 @@ footer{text-align:center;color:#7182a5;font-size:12px;padding:20px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
     <div class="brand">
-        <img src="logo app.png" alt="KeyboardRemapper">
+        <img src="./logo%20app.png" alt="KeyboardRemapper">
         <span>KeyboardRemapper</span>
-        <a href="my%20game.html" style="
+
+        <a href="./my%20game.html" style="
             margin-right:auto;
             padding:9px 16px;
             border:1px solid #38558b;
@@ -173,8 +273,10 @@ footer{text-align:center;color:#7182a5;font-size:12px;padding:20px}
 </header>
 
 <main>
+
     <section class="card">
         <h2>سیستم عامل مورد نیاز</h2>
+
         <div class="os-list">
             <span class="os">Windows 10</span>
             <span class="os">Windows 11</span>
@@ -182,7 +284,9 @@ footer{text-align:center;color:#7182a5;font-size:12px;padding:20px}
     </section>
 
     <section class="card">
+
         <h1>KeyboardRemapper</h1>
+
         <p>
             کیبوردت رو مطابق سلیقه‌ات تنظیم کن!<br>
             KeyboardRemapper بهت اجازه می‌ده عملکرد کلیدها رو تغییر بدی و کنترل بیشتری روی ورودی‌های کیبورد داشته باشی.
@@ -195,75 +299,160 @@ footer{text-align:center;color:#7182a5;font-size:12px;padding:20px}
         </nav>
 
         <section class="contentPanel active" id="download">
+
             <div class="download-area">
+
                 <h2>دریافت KeyboardRemapper</h2>
+
                 <p>برای دریافت برنامه از دکمه زیر استفاده کن.</p>
-                <a class="download-btn" id="downloadButton" href="#">دانلود برنامه</a>
-                <p id="downloadNotice" style="font-size:12px;margin-top:15px;color:#91a4ca">
-                    لینک دانلود هنوز تنظیم نشده است.
+
+                <a class="download-btn"
+                   id="downloadButton"
+                   href="#">
+                   دانلود برنامه
+                </a>
+
+                <p id="downloadNotice"
+                   style="font-size:12px;margin-top:15px;color:#91a4ca">
+                    لینک دانلود هنوز بررسی نشده است.
                 </p>
+
             </div>
+
         </section>
 
         <section class="contentPanel" id="guide">
+
             <h2>راهنمای استفاده</h2>
+
             <ol class="steps">
-    <li>
-        برنامه را از <button class="inline-btn" onclick="showTab('download')">صفحهٔ دانلود</button> نصب کنید.
-    </li>
-    <li>روی فایل بزنید و بعد Open را فشار دهید یا روی فایل دو بار کلیک چپ کنید.</li>
-    <li>کلیدهای Shift + Home را بزنید تا پنجره برنامه باز شود.</li>
-    <li>با زدن دکمه «انتخاب کلید اول» یا «انتخاب کلید دوم»، کلید موردنظرتان را انتخاب کنید و در پایان Save را بزنید.</li>
-    <li>با زدن کلیدهای Shift + End تمام جفت‌کلیدها پاک می‌شوند.</li>
-</ol>
+
+                <li>
+                    برنامه را از
+                    <button class="inline-btn"
+                    onclick="showTab('download')">
+                    صفحهٔ دانلود
+                    </button>
+                    دریافت کنید.
+                </li>
+
+                <li>
+                    اگر فایل نصب‌کننده است، آن را اجرا کنید؛
+                    در غیر این صورت فایل EXE را مستقیماً باز کنید.
+                </li>
+
+                <li>
+                    کلیدهای Shift + Home را بزنید تا پنجره برنامه باز شود.
+                </li>
+
+                <li>
+                    با زدن دکمه «انتخاب کلید اول» یا «انتخاب کلید دوم»،
+                    کلید موردنظرتان را انتخاب کنید و در پایان ذخیره را بزنید.
+                </li>
+
+                <li>
+                    با زدن کلیدهای Shift + End تمام جفت‌کلیدها پاک می‌شوند.
+                </li>
+
+            </ol>
+
         </section>
 
         <section class="contentPanel" id="info">
+
             <h2>اطلاعات برنامه</h2>
+
             <div class="info-box">
                 <strong>نام برنامه:</strong> KeyboardRemapper<br>
                 <strong>سازنده:</strong> Velora Studio<br>
                 <strong>سیستم عامل:</strong> Windows 10 و Windows 11
             </div>
-            <p>در صورت مشکل به آیدی <span class="contact">@hamitu106</span> در روبیکا پیام دهید.</p>
+
+            <p>
+                در صورت مشکل به آیدی
+                <span class="contact">@hamitu106</span>
+                در روبیکا پیام دهید.
+            </p>
+
         </section>
+
     </section>
+
 </main>
 
-
-
-
-<footer>Velora Studio · KeyboardRemapper</footer>
+<footer>
+    Velora Studio · KeyboardRemapper
+</footer>
 
 <script>
 function showTab(name){
+
     document.querySelectorAll(".tab").forEach(tab=>{
-        tab.classList.toggle("active",tab.dataset.tab===name);
+        tab.classList.toggle(
+            "active",
+            tab.dataset.tab===name
+        );
     });
+
     document.querySelectorAll(".contentPanel").forEach(panel=>{
-        panel.classList.toggle("active",panel.id===name);
+        panel.classList.toggle(
+            "active",
+            panel.id===name
+        );
     });
 }
 
 document.querySelectorAll(".tab").forEach(tab=>{
-    tab.addEventListener("click",()=>showTab(tab.dataset.tab));
+    tab.addEventListener(
+        "click",
+        ()=>showTab(tab.dataset.tab)
+    );
 });
 
-// لینک دانلود را بعداً در این قسمت قرار بده.
-const DOWNLOAD_URL = "KeyboardRemapper.exe";
-const downloadButton = document.getElementById("downloadButton");
-const downloadNotice = document.getElementById("downloadNotice");
+/* تنظیم لینک دانلود */
+const DOWNLOAD_URL = "./KeyboardRemapper.exe";
+
+const downloadButton =
+    document.getElementById("downloadButton");
+
+const downloadNotice =
+    document.getElementById("downloadNotice");
 
 if(DOWNLOAD_URL.trim() !== ""){
+
     downloadButton.href = DOWNLOAD_URL;
-    downloadButton.setAttribute("download","");
-    downloadNotice.textContent = "لینک دانلود آماده است.";
+    downloadButton.setAttribute("download","KeyboardRemapper.exe");
+
+    downloadNotice.textContent =
+        "برای دریافت نسخه ویندوز روی دکمه دانلود بزنید.";
+
 }else{
+
     downloadButton.addEventListener("click",event=>{
         event.preventDefault();
+
         alert("لینک دانلود هنوز توسط سازنده تنظیم نشده است.");
     });
+
+}
+
+/* ثبت PWA */
+if("serviceWorker" in navigator){
+
+    window.addEventListener("load",()=>{
+
+        navigator.serviceWorker.register("./service-worker.js")
+        .then(registration=>{
+            console.log("Service Worker registered:",registration.scope);
+        })
+        .catch(error=>{
+            console.error("Service Worker error:",error);
+        });
+
+    });
+
 }
 </script>
+
 </body>
 </html>
