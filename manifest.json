@@ -1,0 +1,19 @@
+{
+  "name": "KeyboardRemapper",
+  "short_name": "KeyRemapper",
+  "description": "Keyboard Remapping Tool by Velora Studio",
+  "start_url": "./KeyboardRemapper.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#080e20",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./logo%20app.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
